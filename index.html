@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>С Новым годом, Ваня — DV-кассета 2к27</title>
-  <!-- Tailwind CSS для адаптивной верстки -->
+  <title>С Новым годом, Ваня — DV 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Шрифты Inter и JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -23,12 +21,11 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #16110b 0%, #09080c 55%, #040406 100%);
+      background: radial-gradient(circle at 50% 35%, #16110c 0%, #090706 58%, #000000 100%);
       color: #f4f4f5;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* Полноэкранный Canvas */
     #scene {
       position: fixed;
       inset: 0;
@@ -38,23 +35,33 @@
       z-index: 1;
     }
 
-    /* Лёгкие сканлайны DV-плёнки поверх сцены */
-    .dv-scanlines {
+    .tape-grain {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.025) 0px,
-        rgba(255, 255, 255, 0.025) 1px,
-        transparent 2px,
-        transparent 4px
-      );
-      opacity: 0.6;
+      opacity: 0.08;
+      background-image: radial-gradient(rgba(255, 224, 178, 0.7) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
     }
 
-    /* Стартовый экран в стиле DV-камеры / минималистичного мессенджера */
+    .audio-pill {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: calc(14px + env(safe-area-inset-right));
+      z-index: 40;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 112, 0.28);
+      background: rgba(16, 12, 9, 0.84);
+      backdrop-filter: blur(10px);
+      color: #fcd34d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
     .reveal-screen {
       position: fixed;
       inset: 0;
@@ -64,8 +71,8 @@
       justify-content: center;
       padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
       background:
-        radial-gradient(circle at 50% 22%, rgba(245, 158, 11, 0.16), transparent 56%),
-        radial-gradient(circle at 50% 50%, #0f0c09 0%, #050507 100%);
+        radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.16), transparent 56%),
+        radial-gradient(circle at 50% 50%, #0d0907 0%, #000000 100%);
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -75,84 +82,27 @@
       pointer-events: none;
     }
 
-    .chat-bubble {
-      background: rgba(24, 21, 18, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-    }
-
-    .dv-card {
-      background: linear-gradient(155deg, rgba(28, 22, 15, 0.95), rgba(10, 9, 12, 0.98));
-      border: 1px solid rgba(245, 158, 11, 0.34);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 42px rgba(245, 158, 11, 0.14);
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-
-    .float-slow {
-      animation: floatSlow 3.6s ease-in-out infinite;
-    }
-
-    @keyframes recBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.25; }
-    }
-
-    .rec-dot {
-      animation: recBlink 1.1s steps(1, end) infinite;
+    .yard-card {
+      background: linear-gradient(155deg, rgba(28, 20, 14, 0.95), rgba(11, 9, 8, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(245, 158, 11, 0.14);
     }
 
     .amber-btn {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .amber-btn:hover {
-      filter: brightness(1.07);
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.34);
-    }
+    .amber-btn:hover { filter: brightness(1.07); }
+    .amber-btn:active { transform: scale(0.96); }
 
-    .amber-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Плавающая кнопка звука */
-    .audio-pill {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      right: calc(14px + env(safe-area-inset-right));
-      z-index: 40;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      background: rgba(14, 12, 10, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fcd34d;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: opacity 0.3s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .audio-pill:hover {
-      border-color: rgba(245, 158, 11, 0.65);
-      color: #ffffff;
-    }
-
-    /* Полупрозрачное окно кода dv_tape.js */
     .code-window {
       font-family: 'JetBrains Mono', monospace;
-      background: rgba(12, 10, 8, 0.8);
+      background: rgba(14, 11, 9, 0.8);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       bottom: calc(16px + env(safe-area-inset-bottom));
       transition: opacity 0.85s ease, transform 0.85s ease;
     }
@@ -166,22 +116,11 @@
     .code-scroll::-webkit-scrollbar { display: none; }
     .code-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Подсветка синтаксиса */
-    .tok-kw { color: #fbbf24; }
-    .tok-fn { color: #7dd3fc; }
-    .tok-str { color: #fde68a; }
-    .tok-num { color: #fb923c; }
-    .tok-prop { color: #e2e8f0; }
-    .tok-cmt { color: #64748b; font-style: italic; }
-    .tok-op { color: #94a3b8; }
-
-    /* Финальная стеклянная карточка поверх салютов */
     .final-card {
-      background: rgba(16, 13, 10, 0.82);
+      background: rgba(18, 14, 11, 0.84);
       backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), 0 0 54px rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.85), 0 0 54px rgba(245, 158, 11, 0.2);
       opacity: 0;
       transform: translate(-50%, -44%) scale(0.94);
       pointer-events: none;
@@ -196,397 +135,136 @@
   </style>
 </head>
 <body>
-  <!-- Полноэкранный Canvas: ночной двор, фонари, снег, дым, DV-рамка и салюты -->
   <canvas id="scene"></canvas>
-  <div class="dv-scanlines"></div>
+  <div class="tape-grain"></div>
 
-  <!-- Локальный MP3 (если файла нет — сработает встроенный синт Web Audio API) -->
-  <audio id="bgm" src="./song.mp3" loop preload="auto" playsinline></audio>
+  <!-- Только твой файл song.mp3 рядом с index.html (без loop, чтобы не зацикливало кусок) -->
+  <audio id="songAudio" src="./song.mp3" preload="metadata" playsinline></audio>
 
-  <!-- Плавающая кнопка звука во время просмотра -->
   <button id="audioToggleBtn" type="button" class="audio-pill hidden">♫ Звук: выкл</button>
 
-  <!-- 1. Стартовый экран в стиле DV-камеры / мессенджера -->
   <section id="revealScreen" class="reveal-screen">
     <div class="w-full max-w-[380px] flex flex-col gap-3.5">
-      <!-- Шапка DV / чата -->
-      <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#f59e0b] to-[#92400e] flex items-center justify-center text-xs font-mono font-bold text-zinc-950 shadow-md">
-            DV
-          </div>
-          <div>
-            <div class="text-xs font-semibold text-zinc-100">Night Yard Tape</div>
-            <div class="text-[11px] text-zinc-400">для Вани</div>
-          </div>
+      <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] font-mono text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-zinc-100">DV-TAPE • 2027</span>
         </div>
-        <div class="flex items-center gap-1.5 font-mono text-[11px] text-red-400">
-          <span class="rec-dot w-2 h-2 rounded-full bg-red-500 inline-block"></span>
-          <span>REC • 23:59</span>
-        </div>
+        <span class="text-amber-300/80">для Вани</span>
       </div>
 
-      <!-- Сообщение-пузырёк -->
-      <div class="chat-bubble rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-zinc-200">
-        <span>Включай, пока город не спит</span>
-      </div>
-
-      <!-- Основная карточка -->
-      <div class="dv-card rounded-3xl p-6 text-center float-slow">
-        <div class="mx-auto mb-3.5 w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-2xl text-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.25)]">
-          ▶
-        </div>
-        <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-amber-400/90 mb-1.5">TAPE • 2K27 • SP</p>
+      <div class="yard-card rounded-3xl p-6 text-center">
+        <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-amber-300/85 mb-1.5">
+          Горы по колено 2027
+        </p>
         <h1 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-2">
-          Уличный пропуск в 2к27
+          Ночной двор • Кассета
         </h1>
         <p class="text-sm text-zinc-300/90 leading-relaxed mb-4">
-          Ночной двор, фонари и тёплый свет под бас
+          Фонари, плёнка, искры и твой трек.
         </p>
 
-        <!-- Переключатель музыки -->
-        <label class="mb-5 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.1] text-left cursor-pointer hover:bg-white/[0.06] transition-colors">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-amber-300 text-base">♫</span>
-            <div class="min-w-0">
-              <div class="text-xs font-medium text-zinc-100">Включить музыку</div>
-              <div id="trackHint" class="text-[11px] text-zinc-400 truncate">song.mp3</div>
-            </div>
+        <label class="mb-5 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/[0.1] text-left cursor-pointer">
+          <div class="min-w-0">
+            <div class="text-xs font-medium text-zinc-100">Включить музыку</div>
+            <div id="songStatus" class="text-[11px] text-zinc-400 truncate">song.mp3</div>
           </div>
-          <input id="musicPromptCheckbox" type="checkbox" checked class="w-4 h-4 accent-[#f59e0b] cursor-pointer" />
+          <input id="musicCheckbox" type="checkbox" checked class="w-4 h-4 accent-amber-500 cursor-pointer" />
         </label>
 
-        <button
-          id="openGiftBtn"
-          type="button"
-          class="amber-btn w-full py-3.5 px-6 rounded-2xl text-zinc-950 font-bold text-sm tracking-wide flex items-center justify-center"
-        >
+        <button id="openBtn" type="button" class="amber-btn w-full py-3.5 px-6 rounded-2xl text-zinc-950 font-semibold text-sm">
           Открыть
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Лаконичная подпись над окном кода -->
-  <div
-    id="floatingCaption"
-    class="fixed left-1/2 -translate-x-1/2 z-10 text-center pointer-events-none px-4 transition-opacity duration-700"
-    style="bottom: calc(184px + env(safe-area-inset-bottom)); opacity: 0;"
-  >
-    <p class="text-[11px] sm:text-xs font-mono tracking-[0.2em] uppercase text-amber-300/85 drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]">
-      Ночной двор • DV-плёнка 2к27
-    </p>
-  </div>
-
-  <!-- Полупрозрачное окно кода dv_tape.js -->
-  <section
-    id="codeWindow"
-    class="code-window fixed left-1/2 -translate-x-1/2 z-10 w-[calc(100%-24px)] max-w-[520px] rounded-2xl overflow-hidden opacity-0"
-  >
+  <section id="codeWindow" class="code-window fixed left-1/2 -translate-x-1/2 z-10 w-[calc(100%-24px)] max-w-[520px] rounded-2xl overflow-hidden opacity-0">
     <div class="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.08] bg-white/[0.02]">
-      <div class="flex items-center gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/90"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-yellow-300/80"></span>
-        <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/80"></span>
-        <span class="ml-2 text-[11px] sm:text-xs text-zinc-300 font-medium">dv_tape.js</span>
-      </div>
-      <span id="tapeStatus" class="text-[10px] tracking-wider uppercase text-amber-400/85">PLAY ▸ SP</span>
+      <span class="text-[11px] text-zinc-300 font-medium">dv_tape.js</span>
+      <span id="timecodeLabel" class="text-[10px] text-amber-300/90">00:00:00:00</span>
     </div>
-    <div id="codeScroll" class="code-scroll h-[126px] sm:h-[138px] overflow-hidden px-3.5 py-2.5 text-[10.5px] sm:text-[11.5px] leading-[1.6] select-none">
+    <div id="codeScroll" class="code-scroll h-[112px] overflow-hidden px-3.5 py-2.5 text-[11px] leading-[1.6] select-none text-zinc-300">
       <pre id="codeContent" class="m-0 whitespace-pre"></pre>
     </div>
   </section>
 
-  <!-- 5. Финальная стеклянная карточка для Вани -->
-  <main
-    id="finalCard"
-    class="final-card fixed top-1/2 left-1/2 z-20 w-[calc(100%-32px)] max-w-[390px] rounded-3xl p-6 sm:p-8 text-center"
-  >
-    <div class="mx-auto mb-4 w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-xl text-amber-300 shadow-[0_0_26px_rgba(245,158,11,0.28)]">
-      ✦
-    </div>
-
-    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
-      С Новым годом, Ваня!
-    </h2>
-
-    <p class="text-xs font-mono uppercase tracking-[0.18em] text-amber-300/90 mb-3">
+  <main id="finalCard" class="final-card fixed top-1/2 left-1/2 z-20 w-[calc(100%-32px)] max-w-[400px] rounded-3xl p-6 sm:p-7 text-center">
+    <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-amber-300/90 mb-2">
       Горы по колено 2027
     </p>
-
-    <p class="text-sm sm:text-base leading-relaxed text-zinc-200/95 mb-5">
-      Пусть у тебя всё будет хорошо. Я в тебя верю, ты очень хороший друг. Я тебя люблю. Поздравляю тебя ещё раз с Новым годом. Желаю тебе самого наилучшего в этом году
+    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+      С Новым годом, Ваня!
+    </h2>
+    <p class="text-sm sm:text-base leading-relaxed text-zinc-200/95 mb-6">
+      Пусть у тебя всё будет хорошо. Я в тебя верю, ты очень хороший друг. Я тебя люблю. Поздравляю тебя ещё раз с Новым годом. Желаю тебе самого наилучшего в этом году.
     </p>
-
-    <div class="mb-6 flex items-center justify-center gap-2 text-xs text-amber-200/85 font-mono">
-      <span class="h-px w-5 bg-amber-400/35"></span>
-      <span>— DV-кассета 2027 —</span>
-      <span class="h-px w-5 bg-amber-400/35"></span>
-    </div>
-
-    <button
-      id="replayBtn"
-      type="button"
-      class="amber-btn w-full sm:w-auto px-8 py-3 rounded-full text-zinc-950 text-sm font-bold"
-    >
+    <button id="replayBtn" type="button" class="amber-btn w-full sm:w-auto px-8 py-3 rounded-full text-zinc-950 text-sm font-semibold">
       Повторить
     </button>
   </main>
 
   <script>
-    /**
-     * Интерактивная открытка «Ночной двор / DV-кассета 2к27» для Вани.
-     */
-
-    const TIMELINE = {
-      lightsOnEnd: 2.8,
-      fireworksStart: 8.6,
-      cardShowAt: 11.2
-    };
-
-    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-    const smoothstep = (e0, e1, x) => {
-      const t = clamp((x - e0) / (e1 - e0), 0, 1);
-      return t * t * (3 - 2 * t);
-    };
-
-    // --- Аудио: ./song.mp3 + AnalyserNode с фолбэком на встроенный синт ---
-    const bgm = document.getElementById('bgm');
-    const musicPromptCheckbox = document.getElementById('musicPromptCheckbox');
+    const songAudio = document.getElementById('songAudio');
+    const musicCheckbox = document.getElementById('musicCheckbox');
     const audioToggleBtn = document.getElementById('audioToggleBtn');
-    const trackHint = document.getElementById('trackHint');
+    const songStatus = document.getElementById('songStatus');
+    let songAvailable = false;
+    let songStartedOnce = false;
 
-    let audioCtx = null;
-    let analyser = null;
-    let freqData = null;
-    let mediaSourceConnected = false;
-    let synthTimer = null;
-    let soundOn = false;
-    let mp3Unavailable = false;
-    let synthBassPulse = 0;
-
-    bgm.addEventListener('error', () => {
-      mp3Unavailable = true;
-      trackHint.textContent = 'song.mp3 (фолбэк: атмосферный синт)';
+    songAudio.addEventListener('canplay', () => {
+      songAvailable = true;
+      songStatus.textContent = 'song.mp3 готов';
+      syncAudioUI();
     });
 
-    function ensureAudioCtx() {
-      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextCtor) return null;
-      if (!audioCtx) {
-        audioCtx = new AudioContextCtor();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 128;
-        freqData = new Uint8Array(analyser.frequencyBinCount);
-        analyser.connect(audioCtx.destination);
+    songAudio.addEventListener('error', () => {
+      songAvailable = false;
+      songStatus.textContent = 'song.mp3 не найден рядом с index.html';
+      syncAudioUI();
+    });
+
+    function syncAudioUI() {
+      if (!songAvailable) {
+        audioToggleBtn.textContent = '♫ Нет song.mp3';
+        return;
       }
-      return audioCtx;
+      audioToggleBtn.textContent = songAudio.paused ? '♫ Звук: выкл' : '♫ Звук: вкл';
     }
 
-    function connectBgmAnalyser() {
-      if (mediaSourceConnected || !audioCtx || !analyser) return;
+    async function startSongOnce() {
+      if (!musicCheckbox.checked || !songAvailable || songStartedOnce) {
+        syncAudioUI();
+        return;
+      }
+      songStartedOnce = true;
+      songAudio.volume = 0.85;
       try {
-        const src = audioCtx.createMediaElementSource(bgm);
-        src.connect(analyser);
-        mediaSourceConnected = true;
+        await songAudio.play();
       } catch (_) {
-        // Игнорируем CORS / повторное подключение в изолированных песочницах
+        songStartedOnce = false;
       }
+      syncAudioUI();
     }
 
-    function startSynth() {
-      if (synthTimer) return;
-      const bassNotes = [55.0, 55.0, 65.41, 73.42, 65.41, 49.0];
-      let step = 0;
-
-      const triggerBeat = () => {
-        if (!soundOn || !audioCtx) return;
+    audioToggleBtn.addEventListener('click', async () => {
+      if (!songAvailable) return;
+      if (songAudio.paused) {
         try {
-          const now = audioCtx.currentTime;
-          const freq = bassNotes[step % bassNotes.length];
-          step++;
-
-          const osc = audioCtx.createOscillator();
-          const pad = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          pad.type = 'sawtooth';
-          pad.frequency.setValueAtTime(freq * 2, now);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(300, now);
-          filter.frequency.exponentialRampToValueAtTime(760, now + 0.18);
-          filter.frequency.exponentialRampToValueAtTime(190, now + 1.1);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(0.075, now + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-
-          osc.connect(filter);
-          pad.connect(filter);
-          filter.connect(gain);
-          gain.connect(analyser || audioCtx.destination);
-
-          osc.start(now);
-          pad.start(now);
-          osc.stop(now + 1.3);
-          pad.stop(now + 1.3);
-          synthBassPulse = 1.0;
+          await songAudio.play();
+          songStartedOnce = true;
         } catch (_) {}
-      };
-
-      triggerBeat();
-      synthTimer = setInterval(triggerBeat, 920);
-    }
-
-    function stopSynth() {
-      if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
+      } else {
+        songAudio.pause();
       }
-    }
-
-    function updateAudioUI() {
-      audioToggleBtn.textContent = soundOn ? '♫ Звук: вкл' : '♫ Звук: выкл';
-    }
-
-    async function turnSoundOn() {
-      soundOn = true;
-      updateAudioUI();
-
-      try {
-        const ctxA = ensureAudioCtx();
-        if (ctxA && ctxA.state === 'suspended') await ctxA.resume();
-      } catch (_) {}
-
-      if (!mp3Unavailable) {
-        try {
-          bgm.volume = 0.78;
-          connectBgmAnalyser();
-          await bgm.play();
-          stopSynth();
-          return;
-        } catch (_) {
-          mp3Unavailable = true;
-        }
-      }
-
-      startSynth();
-    }
-
-    function turnSoundOff() {
-      soundOn = false;
-      updateAudioUI();
-      try {
-        bgm.pause();
-      } catch (_) {}
-      stopSynth();
-    }
-
-    audioToggleBtn.addEventListener('click', () => {
-      if (soundOn) turnSoundOff();
-      else turnSoundOn();
+      syncAudioUI();
     });
 
-    function getBassEnergy(nowSec) {
-      if (soundOn && analyser && freqData) {
-        try {
-          analyser.getByteFrequencyData(freqData);
-          let sum = 0;
-          const bins = Math.min(10, freqData.length);
-          for (let i = 0; i < bins; i++) sum += freqData[i];
-          const val = sum / (bins * 255);
-          if (val > 0.01) return clamp(val * 1.45, 0, 1);
-        } catch (_) {}
-      }
-      synthBassPulse = Math.max(0, synthBassPulse * 0.94);
-      const ambientPulse = 0.14 + 0.1 * Math.sin(nowSec * 3.1);
-      return clamp(Math.max(synthBassPulse * 0.75, ambientPulse), 0, 1);
-    }
-
-    // --- 1. Инициализация Canvas и генерация сцены ночного двора ---
     const canvas = document.getElementById('scene');
     const ctx = canvas.getContext('2d');
     let width = 0, height = 0, dpr = 1;
-
-    let buildings = [];
     let snow = [];
-    let smoke = [];
-    let stars = [];
-    let streetLamps = [];
-
-    function initSceneObjects() {
-      buildings = [];
-      const bCount = Math.max(7, Math.floor(width / 115));
-      let curX = -20;
-      for (let i = 0; i < bCount + 2; i++) {
-        const bw = 74 + Math.random() * 68;
-        const bh = height * (0.24 + Math.random() * 0.24);
-        const windows = [];
-        const cols = Math.max(2, Math.floor((bw - 18) / 16));
-        const rows = Math.max(3, Math.floor((bh - 28) / 22));
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            if (Math.random() < 0.34) {
-              windows.push({
-                rx: 10 + c * ((bw - 20) / cols),
-                ry: 16 + r * 22,
-                warm: Math.random() < 0.8,
-                phase: Math.random() * Math.PI * 2,
-                flicker: Math.random() < 0.18
-              });
-            }
-          }
-        }
-        buildings.push({ x: curX, w: bw, h: bh, windows, antenna: Math.random() < 0.45 });
-        curX += bw - 8;
-      }
-
-      streetLamps = [
-        { x: width * 0.16, h: height * 0.28 },
-        { x: width * 0.5, h: height * 0.23 },
-        { x: width * 0.84, h: height * 0.28 }
-      ];
-
-      stars = [];
-      const starCount = Math.min(90, Math.floor((width * height) / 14000));
-      for (let i = 0; i < starCount; i++) {
-        stars.push({
-          x: Math.random() * width,
-          y: Math.random() * (height * 0.6),
-          r: Math.random() * 1.2 + 0.3,
-          a: Math.random() * 0.45 + 0.12,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
-
-      snow = [];
-      const snowCount = Math.min(130, Math.floor((width * height) / 8500));
-      for (let i = 0; i < snowCount; i++) {
-        snow.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.1 + 0.7,
-          vy: 0.45 + Math.random() * 1.15,
-          vx: (Math.random() - 0.5) * 0.6,
-          a: 0.22 + Math.random() * 0.55
-        });
-      }
-
-      smoke = [];
-      for (let i = 0; i < 16; i++) {
-        smoke.push({
-          x: Math.random() * width,
-          y: height * (0.68 + Math.random() * 0.28),
-          r: 65 + Math.random() * 90,
-          vx: 0.18 + Math.random() * 0.28,
-          a: 0.03 + Math.random() * 0.045
-        });
-      }
-    }
+    let sparks = [];
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -595,439 +273,115 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initSceneObjects();
+
+      snow = Array.from({ length: 85 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 0.6,
+        vy: Math.random() * 1.1 + 0.4,
+        vx: (Math.random() - 0.5) * 0.5
+      }));
     }
     window.addEventListener('resize', resize);
     resize();
 
-    // --- 2. Тёпло-золотые и янтарные салюты ---
-    const FIREWORK_PALETTES = [
-      [[245, 158, 11], [253, 224, 71], [255, 247, 214]],
-      [[251, 146, 60], [252, 211, 77], [244, 63, 94]],
-      [[253, 186, 116], [254, 240, 138], [245, 158, 11]]
-    ];
-
-    let rockets = [];
-    let sparks = [];
-    let nextLaunchAt = 0;
-
-    function launchRocket(forceX = null) {
-      const margin = width * 0.12;
-      const x = forceX !== null ? forceX : margin + Math.random() * (width - margin * 2);
-      const targetY = height * (0.14 + Math.random() * 0.3);
-      const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
-      rockets.push({
-        x,
-        y: height * 0.85,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: -(8.2 + Math.random() * 3.1),
-        targetY,
-        palette,
-        trail: []
-      });
-    }
-
-    function explodeRocket(r) {
-      const count = 52 + Math.floor(Math.random() * 26);
-      const baseSpeed = Math.min(width, height) < 640 ? 3.2 : 4.4;
-      for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
-        const speed = (0.35 + Math.random() * 0.95) * baseSpeed;
-        const color = r.palette[Math.floor(Math.random() * r.palette.length)];
+    function spawnBurst(x, y) {
+      for (let i = 0; i < 42; i++) {
+        const a = (i / 42) * Math.PI * 2 + Math.random() * 0.15;
+        const sp = 1.2 + Math.random() * 3.4;
         sparks.push({
-          x: r.x,
-          y: r.y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
           alpha: 1,
-          decay: 0.011 + Math.random() * 0.01,
-          size: 1.4 + Math.random() * 2.2,
-          color,
-          trail: []
-        });
-      }
-      for (let i = 0; i < 16; i++) {
-        const angle = (i / 16) * Math.PI * 2;
-        const speed = 1.4 + Math.random() * 0.7;
-        sparks.push({
-          x: r.x,
-          y: r.y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.018 + Math.random() * 0.008,
-          size: 1.6,
-          color: [255, 241, 194],
-          trail: []
+          color: i % 3 === 0 ? '255, 224, 130' : '251, 146, 60'
         });
       }
     }
 
-    function updateAndDrawFireworks(nowSec, bass) {
-      if (nowSec >= nextLaunchAt) {
-        launchRocket();
-        if (Math.random() < 0.45 || bass > 0.65) launchRocket();
-        nextLaunchAt = nowSec + 0.55 + Math.random() * 0.65;
-      }
-
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-        r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 8) r.trail.shift();
-
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy += 0.11;
-
-        for (let t = 0; t < r.trail.length; t++) {
-          const pt = r.trail[t];
-          const a = (t / r.trail.length) * 0.55;
-          ctx.fillStyle = `rgba(253, 224, 71, ${a.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (r.y <= r.targetY || r.vy >= -0.8) {
-          explodeRocket(r);
-          rockets.splice(i, 1);
-        }
-      }
-
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.trail.push({ x: s.x, y: s.y });
-        if (s.trail.length > 5) s.trail.shift();
-
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.978;
-        s.vy *= 0.978;
-        s.vy += 0.046;
-        s.alpha -= s.decay;
-
-        if (s.alpha <= 0.02) {
-          sparks.splice(i, 1);
-          continue;
-        }
-
-        const [cr, cg, cb] = s.color;
-        if (s.trail.length > 1) {
-          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${(s.alpha * 0.45).toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.8, s.size * 0.65);
-          ctx.beginPath();
-          ctx.moveTo(s.trail[0].x, s.trail[0].y);
-          for (let k = 1; k < s.trail.length; k++) {
-            ctx.lineTo(s.trail[k].x, s.trail[k].y);
-          }
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${s.alpha.toFixed(3)})`;
-        ctx.shadowColor = `rgba(${cr}, ${cg}, ${cb}, ${(s.alpha * 0.85).toFixed(3)})`;
-        ctx.shadowBlur = 9 + bass * 8;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
-    }
-
-    // --- 3. Код для нижней панели dv_tape.js ---
-    const codeContentEl = document.getElementById('codeContent');
-    const codeScrollEl = document.getElementById('codeScroll');
-
-    codeContentEl.innerHTML = [
-      `<span class="tok-kw">const</span> <span class="tok-prop">tape</span> <span class="tok-op">=</span> <span class="tok-fn">loadDV</span>({ <span class="tok-prop">to</span>: <span class="tok-str">"Ваня"</span>, <span class="tok-prop">year</span>: <span class="tok-num">2027</span> });`,
-      `<span class="tok-kw">const</span> <span class="tok-prop">yard</span> <span class="tok-op">=</span> <span class="tok-fn">buildSkyline</span>({ <span class="tok-prop">lamps</span>: <span class="tok-str">"warm-amber"</span>, <span class="tok-prop">snow</span>: <span class="tok-kw">true</span> });`,
-      `<span class="tok-kw">const</span> <span class="tok-prop">audio</span> <span class="tok-op">=</span> <span class="tok-fn">attachAnalyser</span>(<span class="tok-str">"./song.mp3"</span>);`,
-      ``,
-      `<span class="tok-kw">function</span> <span class="tok-fn">syncLights</span>(bass) {`,
-      `  yard.<span class="tok-prop">lamps</span>.<span class="tok-fn">glow</span>(<span class="tok-num">0.65</span> <span class="tok-op">+</span> bass <span class="tok-op">*</span> <span class="tok-num">0.75</span>);`,
-      `  yard.<span class="tok-prop">beams</span>.<span class="tok-fn">pulse</span>(bass);`,
-      `}`,
-      ``,
-      `<span class="tok-cmt">// Горы по колено в 2к27</span>`,
-      `<span class="tok-kw">await</span> <span class="tok-fn">recordTape</span>({ <span class="tok-prop">mode</span>: <span class="tok-str">"SP"</span>, <span class="tok-prop">vibe</span>: <span class="tok-str">"night-yard"</span> });`,
-      `<span class="tok-kw">await</span> <span class="tok-fn">launchFireworks</span>({ <span class="tok-prop">palette</span>: <span class="tok-str">"amber-gold"</span> });`,
-      `<span class="tok-kw">await</span> <span class="tok-fn">showCard</span>({ <span class="tok-prop">msg</span>: <span class="tok-str">"С Новым годом, Ваня!"</span> });`
+    document.getElementById('codeContent').textContent = [
+      'const tape = { deck: "DV-2027", track: "./song.mp3", loop: false };',
+      'const yard = { lamps: "warm-amber", snow: true, motto: "Горы по колено 2027" };',
+      'playOnce(tape.track);',
+      'launchYardFireworks(yard.lamps);',
+      'showCard("С Новым годом, Ваня!");'
     ].join('\n');
 
-    // --- 4. Управление фазами ---
     const revealScreen = document.getElementById('revealScreen');
     const codeWindow = document.getElementById('codeWindow');
-    const floatingCaption = document.getElementById('floatingCaption');
     const finalCard = document.getElementById('finalCard');
-    const tapeStatus = document.getElementById('tapeStatus');
+    const timecodeLabel = document.getElementById('timecodeLabel');
 
-    let isStarted = false;
-    let startTime = 0;
-    let cardShown = false;
+    let started = false;
+    let t0 = 0;
+    let burstDone = false;
 
-    function startAnimation() {
-      isStarted = true;
-      startTime = performance.now();
-      cardShown = false;
-      rockets = [];
+    function runScene() {
+      started = true;
+      t0 = performance.now();
+      burstDone = false;
       sparks = [];
-      nextLaunchAt = 0;
-
       revealScreen.classList.add('dismissed');
       audioToggleBtn.classList.remove('hidden');
-      codeWindow.classList.remove('hidden-soft');
-      codeWindow.classList.remove('opacity-0');
+      codeWindow.classList.remove('hidden-soft', 'opacity-0');
       finalCard.classList.remove('visible');
-      codeScrollEl.scrollTop = 0;
-
-      if (musicPromptCheckbox.checked) {
-        turnSoundOn();
-      } else {
-        turnSoundOff();
-      }
+      startSongOnce();
     }
 
-    document.getElementById('openGiftBtn').addEventListener('click', startAnimation);
-    document.getElementById('replayBtn').addEventListener('click', startAnimation);
+    document.getElementById('openBtn').addEventListener('click', runScene);
+    document.getElementById('replayBtn').addEventListener('click', runScene);
 
-    // Тап по экрану во время просмотра — залп салюта
-    canvas.addEventListener('pointerdown', (e) => {
-      if (!isStarted) return;
-      explodeRocket({
-        x: e.clientX,
-        y: e.clientY,
-        palette: FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)]
-      });
-    });
+    function drawBuildings(pulse) {
+      const baseY = height * 0.78;
+      const blocks = [
+        [0.02, 0.16, 0.24], [0.17, 0.14, 0.34], [0.30, 0.18, 0.21],
+        [0.47, 0.15, 0.36], [0.61, 0.17, 0.25], [0.77, 0.20, 0.32]
+      ];
+      for (const [bx, bw, bh] of blocks) {
+        const x = width * bx;
+        const w = width * bw;
+        const h = height * bh;
+        ctx.fillStyle = '#090706';
+        ctx.fillRect(x, baseY - h, w, h + height * 0.3);
 
-    // --- 5. Отрисовка сцены ночного двора и DV-рамки ---
-    function drawSkyAndBeams(nowSec, bass) {
-      const sky = ctx.createLinearGradient(0, 0, 0, height);
-      sky.addColorStop(0, '#07070c');
-      sky.addColorStop(0.55, '#120f0e');
-      sky.addColorStop(1, '#1d150c');
-      ctx.fillStyle = sky;
+        for (let wy = baseY - h + 18; wy < baseY - 24; wy += 24) {
+          for (let wx = x + 12; wx < x + w - 16; wx += 22) {
+            if (((Math.floor(wx) + Math.floor(wy)) % 7) === 0) {
+              ctx.fillStyle = `rgba(251, 191, 36, ${(0.28 + pulse * 0.35).toFixed(2)})`;
+              ctx.fillRect(wx, wy, 8, 11);
+            }
+          }
+        }
+      }
+      ctx.fillStyle = '#050404';
+      ctx.fillRect(0, baseY, width, height - baseY);
+    }
+
+    function animate(now) {
+      const elapsed = started ? (now - t0) / 1000 : 0;
+      const pulse = !songAudio.paused ? 0.5 + 0.5 * Math.sin(now * 0.008) : 0.15;
+
+      ctx.clearRect(0, 0, width, height);
+      const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.65);
+      grad.addColorStop(0, `rgba(245, 158, 11, ${(0.12 + pulse * 0.12).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.92)');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
-      // Звёзды
-      for (const st of stars) {
-        const tw = 0.55 + 0.45 * Math.sin(nowSec * 1.6 + st.phase);
-        ctx.fillStyle = `rgba(255, 244, 214, ${(st.a * tw).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      drawBuildings(pulse);
 
-      // Лучи прожекторов / фар в небе (пульсируют под бас)
-      const beamAlpha = 0.055 + bass * 0.085;
-      const beamConfigs = [
-        { ox: width * 0.14, angle: -0.35 + Math.sin(nowSec * 0.35) * 0.18 },
-        { ox: width * 0.86, angle: Math.PI + 0.35 + Math.cos(nowSec * 0.32) * 0.18 }
-      ];
-      for (const b of beamConfigs) {
-        ctx.save();
-        ctx.translate(b.ox, height * 0.92);
-        ctx.rotate(b.angle);
-        const grad = ctx.createLinearGradient(0, 0, width * 0.85, 0);
-        grad.addColorStop(0, `rgba(245, 158, 11, ${(beamAlpha * 1.6).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(0, -18);
-        ctx.lineTo(width * 0.85, -135);
-        ctx.lineTo(width * 0.85, 135);
-        ctx.lineTo(0, 18);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    function drawBuildingsAndLamps(nowSec, bass, lightsIn) {
-      const groundY = height * 0.88;
-
-      // Панельки и крыши
-      for (const b of buildings) {
-        const topY = groundY - b.h;
-        ctx.fillStyle = '#09090d';
-        ctx.fillRect(b.x, topY, b.w, b.h + height * 0.14);
-
-        if (b.antenna) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(b.x + b.w * 0.5, topY);
-          ctx.lineTo(b.x + b.w * 0.5, topY - 26);
-          ctx.stroke();
-        }
-
-        // Тёплые окна
-        for (const win of b.windows) {
-          const fl = win.flicker ? (0.7 + 0.3 * Math.sin(nowSec * 3.8 + win.phase)) : 1;
-          const a = (0.35 + bass * 0.28) * fl * lightsIn;
-          if (a <= 0.02) continue;
-          ctx.fillStyle = win.warm
-            ? `rgba(253, 186, 116, ${clamp(a, 0, 0.85).toFixed(3)})`
-            : `rgba(186, 230, 253, ${clamp(a * 0.7, 0, 0.65).toFixed(3)})`;
-          ctx.fillRect(b.x + win.rx, topY + win.ry, 7, 10);
-        }
-      }
-
-      // Лёгкий дым / пар над двором
-      for (const s of smoke) {
+      for (const s of snow) {
         s.x += s.vx;
-        if (s.x - s.r > width) s.x = -s.r;
-        const sg = ctx.createRadialGradient(s.x, s.y, 10, s.x, s.y, s.r);
-        sg.addColorStop(0, `rgba(214, 195, 165, ${(s.a * (0.8 + bass * 0.6)).toFixed(3)})`);
-        sg.addColorStop(1, 'rgba(214, 195, 165, 0)');
-        ctx.fillStyle = sg;
+        s.y += s.vy;
+        if (s.y > height) { s.y = -4; s.x = Math.random() * width; }
+        ctx.fillStyle = 'rgba(255, 245, 225, 0.55)';
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Тёплые уличные фонари
-      for (const lamp of streetLamps) {
-        const lx = lamp.x;
-        const ly = groundY - lamp.h;
-
-        ctx.strokeStyle = '#18181b';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(lx, groundY + height * 0.14);
-        ctx.lineTo(lx, ly);
-        ctx.stroke();
-
-        // Ореол фонаря, реагирующий на бас
-        const haloR = (105 + bass * 65) * lightsIn;
-        if (haloR > 4) {
-          const hg = ctx.createRadialGradient(lx, ly, 4, lx, ly, haloR);
-          hg.addColorStop(0, `rgba(254, 240, 138, ${(0.75 * lightsIn).toFixed(3)})`);
-          hg.addColorStop(0.28, `rgba(245, 158, 11, ${(0.32 * lightsIn).toFixed(3)})`);
-          hg.addColorStop(1, 'rgba(245, 158, 11, 0)');
-          ctx.fillStyle = hg;
-          ctx.beginPath();
-          ctx.arc(lx, ly, haloR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath();
-        ctx.arc(lx, ly, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function drawSnow() {
-      ctx.fillStyle = 'rgba(255, 248, 235, 0.72)';
-      for (const fl of snow) {
-        fl.y += fl.vy;
-        fl.x += fl.vx + Math.sin(fl.y * 0.015) * 0.3;
-        if (fl.y > height + 4) {
-          fl.y = -4;
-          fl.x = Math.random() * width;
-        }
-        if (fl.x < -4) fl.x = width + 4;
-        if (fl.x > width + 4) fl.x = -4;
-
-        ctx.globalAlpha = fl.a;
-        ctx.beginPath();
-        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function drawDVOverlay(t, nowSec) {
-      const pad = width < 640 ? 14 : 22;
-      const len = 18;
-      ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
-      ctx.lineWidth = 1.6;
-
-      // Угловые рамки видоискателя
-      const corners = [
-        [pad, pad, 1, 1],
-        [width - pad, pad, -1, 1],
-        [pad, height - pad, 1, -1],
-        [width - pad, height - pad, -1, -1]
-      ];
-      for (const [cx, cy, dx, dy] of corners) {
-        ctx.beginPath();
-        ctx.moveTo(cx, cy + dy * len);
-        ctx.lineTo(cx, cy);
-        ctx.lineTo(cx + dx * len, cy);
-        ctx.stroke();
-      }
-
-      // Индикатор REC и таймкод кассеты
-      ctx.font = `600 12px 'JetBrains Mono', monospace`;
-      ctx.textBaseline = 'top';
-      ctx.textAlign = 'left';
-      if (Math.floor(nowSec * 2) % 2 === 0) {
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(pad + 10, pad + 14, 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
-      const mins = String(Math.floor(t / 60)).padStart(2, '0');
-      const secs = String(Math.floor(t % 60)).padStart(2, '0');
-      const frames = String(Math.floor((t * 25) % 25)).padStart(2, '0');
-      ctx.fillText(`REC  00:${mins}:${secs}:${frames}`, pad + 22, pad + 8);
-    }
-
-    function animate(now) {
-      const nowSec = now / 1000;
-      const t = isStarted ? (now - startTime) / 1000 : 0.8;
-      const bass = getBassEnergy(nowSec);
-      const lightsIn = isStarted ? smoothstep(0, TIMELINE.lightsOnEnd, t) : 0.45;
-
-      drawSkyAndBeams(nowSec, bass);
-
-      if (isStarted && t >= TIMELINE.fireworksStart) {
-        if (nextLaunchAt === 0) {
-          nextLaunchAt = nowSec;
-          launchRocket(width * 0.25);
-          launchRocket(width * 0.75);
-        }
-        updateAndDrawFireworks(nowSec, bass);
-      }
-
-      drawBuildingsAndLamps(nowSec, bass, lightsIn);
-      drawSnow();
-
-      if (isStarted) {
-        drawDVOverlay(t, nowSec);
-
-        const capAlpha = smoothstep(1.8, 3.0, t) * (1 - smoothstep(8.2, 9.4, t));
-        floatingCaption.style.opacity = capAlpha.toFixed(3);
-        floatingCaption.style.transform = `translate(-50%, ${(1 - capAlpha) * 8}px)`;
-
-        const maxScroll = Math.max(0, codeScrollEl.scrollHeight - codeScrollEl.clientHeight);
-        codeScrollEl.scrollTop = maxScroll * smoothstep(0.5, TIMELINE.fireworksStart + 1.0, t);
-
-        if (t >= TIMELINE.fireworksStart) {
-          tapeStatus.textContent = 'BURST • 2K27';
-        }
-        if (t >= TIMELINE.fireworksStart + 1.2) {
-          codeWindow.classList.add('hidden-soft');
-        }
-        if (!cardShown && t >= TIMELINE.cardShowAt) {
-          cardShown = true;
-          finalCard.classList.add('visible');
-        }
-      }
-
-      requestAnimationFrame(animate);
-    }
-
-    window.addEventListener('load', () => {
-      requestAnimationFrame(animate);
-    });
-  </script>
-</body>
-</html>
+      if (started) {
+        const secs = Math.floor(elapsed);
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        const ff = String(Math.floor((elapsed % 1) * 30)).padStart(2, '
